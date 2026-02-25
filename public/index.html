@@ -1,91 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHS Enrollment System</title>
+    <title>Enrollment System — Home</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <div class="container">
-        <header>
-            <h1>SHS Enrollment System</h1>
-            <p>Manage student registrations and course enrollments easily.</p>
-        </header>
 
-        <div class="grid">
-            <!-- Student Registration -->
-            <section class="card">
-                <h2>Register Student</h2>
-                <form id="studentForm">
-                    <div class="form-group">
-                        <label for="firstName">First Name</label>
-                        <input type="text" id="firstName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="lastName">Last Name</label>
-                        <input type="text" id="lastName" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="strand">Strand</label>
-                        <select id="strand" required>
-                            <option value="">Select Strand</option>
-                            <option value="STEM">STEM</option>
-                            <option value="ABM">ABM</option>
-                            <option value="HUMSS">HUMSS</option>
-                            <option value="GAS">GAS</option>
-                            <option value="ICT">ICT</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn-primary">Register Student</button>
-                </form>
-            </section>
+    <!-- ===== HEADER ===== -->
+    <nav class="navbar">
+        <span class="logo-icon">🏫</span>
+        <div>
+            <h1>School Enrollment System</h1>
+            <p>Kinder to Grade 6 Enrollment Portal</p>
+        </div>
+    </nav>
 
-            <!-- Enroll in Course -->
-            <section class="card">
-                <h2>Enroll in Course</h2>
-                <form id="enrollmentForm">
-                    <div class="form-group">
-                        <label for="studentSelect">Select Student</label>
-                        <select id="studentSelect" required>
-                            <option value="">Loading students...</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="courseSelect">Select Course</label>
-                        <select id="courseSelect" required>
-                            <option value="">Loading courses...</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn-secondary">Enroll Now</button>
-                </form>
-            </section>
+    <!-- ===== HERO SECTION ===== -->
+    <div class="page">
+        <div class="hero">
+            <div class="school-icon">🎒</div>
+            <h2>Welcome to Our School!</h2>
+            <p>
+                Enroll your child for the upcoming school year.
+                Please choose one of the options below to get started.
+            </p>
         </div>
 
-        <!-- Enrollment List -->
-        <section class="card full-width">
-            <h2>Current Enrollments</h2>
-            <div class="table-container">
-                <table id="enrollmentTable">
-                    <thead>
-                        <tr>
-                            <th>Student Name</th>
-                            <th>Course</th>
-                            <th>Enrollment Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Rows will be added here via JS -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
+        <!-- ===== THREE ACTION CARDS (matches the flow diagram) ===== -->
+        <div class="action-grid">
+
+            <!-- OPTION 1: Register your child -->
+            <a href="register.html" class="action-card">
+                <div class="icon">📝</div>
+                <h3>Register / Enroll</h3>
+                <p>
+                    New student? Fill out the enrollment form
+                    and create an account here.
+                </p>
+            </a>
+
+            <!-- OPTION 2: Admin login -->
+            <a href="admin-login.html" class="action-card">
+                <div class="icon">🔐</div>
+                <h3>Admin Dashboard</h3>
+                <p>
+                    School staff? Login here to review and
+                    approve student enrollments.
+                </p>
+            </a>
+
+            <!-- OPTION 3: Check progress -->
+            <a href="check-progress.html" class="action-card">
+                <div class="icon">🔍</div>
+                <h3>Check Your Progress</h3>
+                <p>
+                    Already registered? Check your child's
+                    enrollment application status here.
+                </p>
+            </a>
+
+        </div>
     </div>
-    <script src="app.js"></script>
+
 </body>
+
 </html>

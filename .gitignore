@@ -1,0 +1,12 @@
+# Node
+node_modules/
+
+# SQLite database (auto-generated, do not commit)
+enrollment.db
+
+# Environment variables (keep secrets out of git)
+.env
+
+# Windows junk
+nul
+Thumbs.db

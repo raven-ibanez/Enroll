@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Biodata — Enrollment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <span class="logo-icon">🏫</span>
+        <div>
+            <h1>School Enrollment System</h1>
+            <p>Kinder to Grade 6 Enrollment Portal</p>
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <!-- Step indicator -->
+        <div class="steps">
+            <a href="index.html">🏠 Home</a>
+            <span>›</span>
+            <a href="register.html">Step 1: Registration</a>
+            <span>›</span>
+            <span class="step-active">Step 2: Student Biodata</span>
+            <span>›</span>
+            <span>Step 3: Create Account</span>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📄 Student Information Form</div>
+            <div class="card-subtitle">
+                Fill out all fields below. This information will be reviewed by the school admin.
+            </div>
+
+            <!-- Error / Success messages -->
+            <div id="alert" class="alert"></div>
+
+            <form id="enrollmentForm">
+
+                <!-- ===== SECTION 1: Child's Information ===== -->
+                <div class="form-section">
+                    <h3>👶 Child's Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name *</label>
+                            <input type="text" id="first_name" name="first_name" placeholder="e.g. Juan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Last Name *</label>
+                            <input type="text" id="last_name" name="last_name" placeholder="e.g. Dela Cruz" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birth_date">Date of Birth *</label>
+                            <input type="date" id="birth_date" name="birth_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">-- Select --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="grade_level_id">Grade Level to Enroll *</label>
+                            <!-- Options loaded from /api/grade-levels (grade_levels table) -->
+                            <select id="grade_level_id" name="grade_level_id" required>
+                                <option value="">-- Loading... --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <!-- empty spacer -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Complete Home Address *</label>
+                        <input type="text" id="address" name="address"
+                            placeholder="e.g. 123 Rizal St., Barangay Uno, Quezon City" required>
+                    </div>
+                </div>
+
+                <!-- ===== SECTION 2: Parent / Guardian ===== -->
+                <div class="form-section">
+                    <h3>👨‍👩‍👦 Parent / Guardian Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parent_name">Full Name of Parent / Guardian *</label>
+                            <input type="text" id="parent_name" name="parent_name" placeholder="e.g. Maria Dela Cruz"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="relation_id">Relationship to Child *</label>
+                            <!-- Options loaded from /api/relations (relations lookup table) -->
+                            <select id="relation_id" name="relation_id" required>
+                                <option value="">-- Loading... --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parent_contact">Contact Number *</label>
+                        <input type="tel" id="parent_contact" name="parent_contact" placeholder="e.g. 09123456789"
+                            required>
+                    </div>
+                </div>
+
+                <!-- ===== SECTION 3: Account Credentials ===== -->
+                <div class="form-section">
+                    <h3>🔐 Create Account (Step 3)</h3>
+                    <p style="font-size: 13px; color: var(--gray-500); margin-bottom: 16px;">
+                        This will be your login to check your child's enrollment status.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="e.g. maria@email.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" name="password" placeholder="At least 6 characters"
+                                minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password *</label>
+                            <input type="password" id="confirm_password" name="confirm_password"
+                                placeholder="Re-enter password" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-full">
+                    Submit Enrollment Application
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // ===== LOAD DROPDOWN OPTIONS FROM NORMALIZED LOOKUP TABLES =====
+        // These options come from the database via the API.
+        // If the API fails, we fall back to hardcoded defaults so
+        // the form is never broken.
+
+        // Hardcoded fallbacks (mirrors what is seeded in schema.sql)
+        const GRADE_FALLBACK = [{ id: 1, name: 'Kinder' }, { id: 2, name: 'Grade 1' }, { id: 3, name: 'Grade 2' }, { id: 4, name: 'Grade 3' }, { id: 5, name: 'Grade 4' }, { id: 6, name: 'Grade 5' }, { id: 7, name: 'Grade 6' }];
+        const RELATION_FALLBACK = [{ id: 1, name: 'Mother' }, { id: 2, name: 'Father' }, { id: 3, name: 'Guardian' }, { id: 4, name: 'Grandparent' }, { id: 5, name: 'Other' }];
+
+        function fillSelect(selectId, items) {
+            const sel = document.getElementById(selectId);
+            sel.innerHTML = `<option value="">-- Select --</option>`;
+            items.forEach(item => {
+                sel.innerHTML += `<option value="${item.id}">${item.name}</option>`;
+            });
+        }
+
+        async function loadDropdowns() {
+            // --- Grade Levels (from grade_levels table) ---
+            try {
+                const grades = await apiGet('/api/grade-levels');
+                const gradeSelect = document.getElementById('grade_level_id');
+                gradeSelect.innerHTML = '<option value="">-- Select Grade Level --</option>';
+                grades.forEach(g => {
+                    gradeSelect.innerHTML += `<option value="${g.id}">${g.name}</option>`;
+                });
+            } catch (err) {
+                // API failed — use hardcoded fallback so form still works
+                console.warn('Grade levels API failed, using fallback:', err.message);
+                fillSelect('grade_level_id', GRADE_FALLBACK);
+            }
+
+            // --- Parent Relations (from relations table) ---
+            try {
+                const relations = await apiGet('/api/relations');
+                const relSelect = document.getElementById('relation_id');
+                relSelect.innerHTML = '<option value="">-- Select --</option>';
+                relations.forEach(r => {
+                    relSelect.innerHTML += `<option value="${r.id}">${r.name}</option>`;
+                });
+            } catch (err) {
+                // API failed — use hardcoded fallback so form still works
+                console.warn('Relations API failed, using fallback:', err.message);
+                fillSelect('relation_id', RELATION_FALLBACK);
+            }
+        }
+
+        // Call on page load
+        loadDropdowns();
+
+        // ===== FORM SUBMISSION =====
+        document.getElementById('enrollmentForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            hideAlert('alert');
+
+            // --- Check that passwords match ---
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            if (password !== confirmPassword) {
+                showAlert('alert', '❌ Passwords do not match. Please try again.');
+                return;
+            }
+
+            // --- Gather form values ---
+            // grade_level_id and relation_id are INTEGER foreign keys
+            // that reference the grade_levels and relations lookup tables.
+            // This is what makes the DB normalized — no free-text in the main tables.
+            const formData = {
+                first_name: document.getElementById('first_name').value.trim(),
+                last_name: document.getElementById('last_name').value.trim(),
+                birth_date: document.getElementById('birth_date').value,
+                gender: document.getElementById('gender').value,
+                grade_level_id: document.getElementById('grade_level_id').value,  // FK → grade_levels.id
+                address: document.getElementById('address').value.trim(),
+                parent_name: document.getElementById('parent_name').value.trim(),
+                relation_id: document.getElementById('relation_id').value,      // FK → relations.id
+                parent_contact: document.getElementById('parent_contact').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                password: password
+            };
+
+            setLoading('submitBtn', true, 'Submit Enrollment Application');
+
+            try {
+                const result = await apiPost('/api/register', formData);
+                // Redirect to success page, pass student name and student_no in URL
+                const url = `success.html?name=${encodeURIComponent(result.name)}&id=${encodeURIComponent(result.student_no)}`;
+                window.location.href = url;
+            } catch (err) {
+                showAlert('alert', '❌ ' + err.message);
+                setLoading('submitBtn', false, 'Submit Enrollment Application');
+            }
+        });
+    </script>
+</body>
+
+</html>
